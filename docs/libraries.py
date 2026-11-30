@@ -858,8 +858,8 @@ UNEXPOSED: tuple[Unexposed, ...] = (
         "an interval for the Sharpe ratio of the strategy that was selected, "
         "conditional on its having been selected, against which the ordinary "
         "interval covers the winner's own truth 31% of the time out of fifty "
-        "equally good candidates -- and which is the wrong tool once those "
-        "candidates correlate above about three quarters",
+        "equally good candidates -- and which, told how the candidates "
+        "correlate, conditions on what they share and keeps its coverage",
         ("selection",),
     ),
 )
