@@ -428,8 +428,10 @@ LIBRARIES: tuple[Library, ...] = (
                 ("uniqueness",),
             ),
             Capability(
-                "the exact law of a track record's worst drawdown, and the depth "
-                "a strategy of a given Sharpe ratio reaches anyway",
+                "the exact law of a track record's worst drawdown, the depth "
+                "a strategy of a given Sharpe ratio reaches anyway, and a second "
+                "law read off the record's own returns that sees the order they "
+                "came in",
                 ("drawdown",),
             ),
             Capability(
@@ -809,7 +811,9 @@ UNEXPOSED: tuple[Unexposed, ...] = (
         "the exact law of a track record's worst drawdown, where a strategy with "
         "no edge at all expects to fall 17.1% in its first year at 15% volatility "
         "and the depth grows logarithmically rather than without bound once there "
-        "is an edge",
+        "is an edge, and the law resampled from a record's own returns, under "
+        "which returns that cluster are owed a deeper drawdown than the Brownian "
+        "law allows",
         ("drawdown",),
     ),
     Unexposed(
