@@ -76,7 +76,7 @@ serialises to 138,605 characters against a ceiling of 140,000 — 1.0% of
 headroom, across 39 tools. Nothing substantial can be exposed next without
 either raising that ceiling deliberately or trimming what is there, and the
 four bond tools are about 41,000 characters between them. The documentation site
-lists the 54 capabilities that are deliberately not exposed, and
+lists the 56 capabilities that are deliberately not exposed, and
 `tests/test_docs.py` fails in both directions: a library module that gains
 something undescribed, and a description with nothing behind it.
 

@@ -483,6 +483,14 @@ def test_the_readme_counts_the_unexposed_capabilities_correctly() -> None:
         f"the README does not say there are {spelled} ({count}) unexposed "
         "capabilities; update the sentence in README.md that argues for the budget"
     )
+    # The same count is also written as digits where the README describes the
+    # documentation site. Nothing read it, and it had fallen two behind.
+    flowing = " ".join(readme.split())
+    stated = re.findall(r"lists the (\d+) capabilities that are deliberately not exposed", flowing)
+    assert stated == [str(count)], (
+        f"the README's description of the site says {stated} unexposed capabilities "
+        f"where the table holds {count}"
+    )
 
 
 def test_the_page_states_the_budget_the_suite_enforces(site: dict[str, str]) -> None:
