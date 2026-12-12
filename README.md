@@ -849,7 +849,7 @@ mypy --strict
 ruff check .
 ```
 
-Continuous integration runs the suite on Python 3.10 through 3.13, type-checks
+Continuous integration runs the suite on Python 3.10 through 3.14, type-checks
 and lints, runs the conformance suite over both transports, and installs the
 wheel *and* the sdist into separate clean environments to confirm each one's entry
 point answers a real request and passes conformance — a distribution that imports

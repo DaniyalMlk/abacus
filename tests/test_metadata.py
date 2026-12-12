@@ -143,7 +143,7 @@ def test_every_supported_interpreter_is_advertised() -> None:
         for line in fields.get_all("Classifier", [])
         if line.startswith("Programming Language :: Python :: 3.")
     }
-    assert advertised == {"3.10", "3.11", "3.12", "3.13"}
+    assert advertised == {"3.10", "3.11", "3.12", "3.13", "3.14"}
 
 
 def test_both_console_scripts_reach_the_entry_point() -> None:
