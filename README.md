@@ -860,10 +860,15 @@ The declared dependencies are ordinary bounded version ranges. One of them used 
 be a `git+https` direct reference, which resolves perfectly well locally
 and is refused outright when a distribution carrying it is uploaded to an index —
 so the server was unpublishable while every check was green. `tests/test_metadata.py`
-now fails if such a requirement reappears. Until the library has a release on the
-index, CI builds it from its repository into a local wheelhouse and lets pip
-resolve the declared range against that; the resolution path is the one an index
-install takes, and only the source of the file differs.
+now fails if such a requirement reappears. CI builds each library from its main
+branch into a local wheelhouse and installs those wheels before the server, so
+the suite runs against what the libraries are now rather than against their last
+release. Installing them matters: each main still carries the released version
+number, and a wheel that is only offered loses that tie to the index's copy, so
+from the first releases until this was fixed CI was quietly testing the
+published 0.1.0 of every library. A release itself is proved against the
+published libraries its users will resolve, so the release workflow builds the
+wheels and does not install them.
 
 ### Releasing
 
