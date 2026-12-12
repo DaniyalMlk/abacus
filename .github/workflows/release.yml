@@ -25,7 +25,11 @@ jobs:
         with:
           python-version: "3.11"
 
+      # A release is proved against the library releases its users will resolve,
+      # not against their mains, so the wheels are built but not installed.
       - uses: ./.github/actions/dependency-wheelhouse
+        with:
+          install: "false"
 
       # The tag is written by hand and the version is written in a file, so they
       # can disagree, and what follows is a release whose reported version is not

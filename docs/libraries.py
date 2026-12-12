@@ -393,6 +393,13 @@ LIBRARIES: tuple[Library, ...] = (
                 "and its value before those refusals were floored at zero",
                 ("spread",),
             ),
+            Capability(
+                "explicit fees charged by the venue each fill traded on, with "
+                "tiers read against the billing period's volume and applied to "
+                "every share, maker rebates credited in place of the fee, and a "
+                "fill at an unpriced venue refused rather than charged nothing",
+                ("fees",),
+            ),
         ),
         plumbing=("cli", "exceptions", "io", "series", "types"),
     ),
@@ -856,6 +863,14 @@ UNEXPOSED: tuple[Unexposed, ...] = (
         "ranked by their liquidity at the margin rather than by their average, "
         "and the two orderings disagree",
         ("routing",),
+    ),
+    Unexposed(
+        "slippage",
+        "a fee schedule keyed on the venue each fill traded on, where a tier is "
+        "read against the period's whole volume at that venue and then charges "
+        "every share, so one more share can lower the total -- the server's "
+        "execution tool takes a single flat per-share fee instead",
+        ("fees",),
     ),
     Unexposed(
         "holdout",

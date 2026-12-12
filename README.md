@@ -53,7 +53,7 @@ by `docs/evidence.py`, which runs in CI and exits non-zero if one of them moves:
 | The Greeks against finite differences of this server's own prices | delta, vega and gamma all within 6e-10, from different formulae |
 | The conformance suite, against this server in process | 19 of 29 pass, the other 10 needing a real HTTP endpoint; revision 2026-07-28 |
 | What a client receives when it lists the tools, against the ceiling | 138,605 of 140,000 characters across 39 tools, 1,395 left |
-| What is deliberately not exposed, held to a table that fails both ways | 56 capabilities across 5 libraries |
+| What is deliberately not exposed, held to a table that fails both ways | 57 capabilities across 5 libraries |
 
 **The first row is the one that says the boundary is wired correctly.** The
 analytic delta the Greeks tool reports is compared against a central difference
@@ -76,7 +76,7 @@ serialises to 138,605 characters against a ceiling of 140,000 — 1.0% of
 headroom, across 39 tools. Nothing substantial can be exposed next without
 either raising that ceiling deliberately or trimming what is there, and the
 four bond tools are about 41,000 characters between them. The documentation site
-lists the 56 capabilities that are deliberately not exposed, and
+lists the 57 capabilities that are deliberately not exposed, and
 `tests/test_docs.py` fails in both directions: a library module that gains
 something undescribed, and a description with nothing behind it.
 
@@ -564,7 +564,7 @@ the headroom was about a fifth; it is 1.0% now, which is not enough for another
 tool of any size. The four bond groups are about 41,000 characters between them,
 so the room exists if the schemas are trimmed; raising the ceiling is the other
 option. Until one or the other happens, the libraries page below keeps growing
-instead — fifty-six capabilities that are built, tested and reachable by
+instead — fifty-seven capabilities that are built, tested and reachable by
 importing the library, with no tool in front of them.
 
 ## The documentation site
@@ -834,7 +834,7 @@ is documented beside the behaviour it protects and is not repeated here.
   `Authorization` header and with a meaningless one. It binds to the loopback
   interface unless told otherwise, and anything listening more widely belongs
   behind something that authenticates.
-- **Fifty-six things the libraries do have no tool.** They are listed on the
+- **Fifty-seven things the libraries do have no tool.** They are listed on the
   documentation site's libraries page; each is built, tested and reachable by
   importing its library, and nothing in the server calls into the modules that
   hold them. The tool listing is close to the budget `tests/test_skill.py`
@@ -860,10 +860,15 @@ The declared dependencies are ordinary bounded version ranges. One of them used 
 be a `git+https` direct reference, which resolves perfectly well locally
 and is refused outright when a distribution carrying it is uploaded to an index —
 so the server was unpublishable while every check was green. `tests/test_metadata.py`
-now fails if such a requirement reappears. Until the library has a release on the
-index, CI builds it from its repository into a local wheelhouse and lets pip
-resolve the declared range against that; the resolution path is the one an index
-install takes, and only the source of the file differs.
+now fails if such a requirement reappears. CI builds each library from its main
+branch into a local wheelhouse and installs those wheels before the server, so
+the suite runs against what the libraries are now rather than against their last
+release. Installing them matters: each main still carries the released version
+number, and a wheel that is only offered loses that tie to the index's copy, so
+from the first releases until this was fixed CI was quietly testing the
+published 0.1.0 of every library. A release itself is proved against the
+published libraries its users will resolve, so the release workflow builds the
+wheels and does not install them.
 
 ### Releasing
 
