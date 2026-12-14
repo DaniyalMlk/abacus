@@ -243,8 +243,8 @@ LIBRARIES: tuple[Library, ...] = (
         importable="tenor",
         capabilities=(
             Capability(
-                "day counts, business-day conventions and schedules",
-                ("daycount", "calendar", "schedule"),
+                "day counts, holiday calendars, business-day conventions and schedules",
+                ("daycount", "calendar", "holidays", "schedule"),
             ),
             Capability(
                 "curve bootstrapping with monotone interpolation",
@@ -531,6 +531,13 @@ UNEXPOSED: tuple[Unexposed, ...] = (
         ("mixture",),
     ),
     Unexposed("tenor", "floating rate notes and discount margins", ("floating",)),
+    Unexposed(
+        "tenor",
+        "the TARGET and Federal Reserve holiday calendars, generated from their "
+        "published rules for the years asked for and refusing any date outside "
+        "them -- every closing day equal to QuantLib's over two centuries",
+        ("holidays",),
+    ),
     Unexposed(
         "tenor",
         "the futures-forward convexity adjustment under a mean-reverting short "
