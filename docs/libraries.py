@@ -99,7 +99,8 @@ LIBRARIES: tuple[Library, ...] = (
                 ("barrier",),
             ),
             Capability(
-                "American exercise on lattices and in closed form",
+                "American exercise on lattices and in closed form, the lattice taking "
+                "cash dividends and giving its own Greeks and implied volatility",
                 ("lattice", "american"),
             ),
             Capability(
@@ -158,7 +159,7 @@ LIBRARIES: tuple[Library, ...] = (
         importable="shortfall",
         capabilities=(
             Capability(
-                "shrinkage covariance and factor risk attribution",
+                "covariance shrinkage towards three targets, and factor risk attribution",
                 ("covariance", "factors", "linalg"),
             ),
             Capability(
@@ -181,7 +182,8 @@ LIBRARIES: tuple[Library, ...] = (
                 ("contributions", "drawdown"),
             ),
             Capability(
-                "conditional volatility, simulated horizons and coverage backtests",
+                "conditional volatility with a leverage term, simulated horizons and "
+                "coverage backtests",
                 ("volatility", "horizon", "backtest"),
             ),
             Capability(
