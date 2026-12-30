@@ -300,6 +300,11 @@ LIBRARIES: tuple[Library, ...] = (
                 ("bermudan",),
             ),
             Capability(
+                "the same Bermudans under two factors, on a tree whose joint branches keep "
+                "each factor's moments exact",
+                ("g2tree",),
+            ),
+            Capability(
                 "covered interest parity across two currencies, and the "
                 "cross-currency basis that is the residual of it",
                 ("fx",),
@@ -889,5 +894,14 @@ UNEXPOSED: tuple[Unexposed, ...] = (
         "equally good candidates -- and which, told how the candidates "
         "correlate, conditions on what they share and keeps its coverage",
         ("selection",),
+    ),
+    Unexposed(
+        "tenor",
+        "Bermudan swaptions under two factors, where the joint branch from each "
+        "pair of nodes carries the correlation exactly wherever three-point "
+        "branches can and reports the share it could not carry where they cannot, "
+        "and under which the dates beyond the best are worth 12.6% less than a "
+        "one-factor model matched on that best European makes them",
+        ("g2tree",),
     ),
 )
