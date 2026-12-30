@@ -215,8 +215,8 @@ def modules_defining(library: str, name: str) -> set[str]:
     return {module for module, bound in bindings_by_module(library).items() if name in bound}
 
 
-def fifty_eight_capabilities_have_no_tool() -> None:
-    assert len(UNEXPOSED) == 58
+def fifty_nine_capabilities_have_no_tool() -> None:
+    assert len(UNEXPOSED) == 59
     owners = defining_modules()
     assert len(owners) >= 20, f"the scan found only {sorted(owners)}, so it is not looking"
     held = {f"{entry.library}.{module}" for entry in UNEXPOSED for module in entry.modules}
@@ -228,7 +228,7 @@ GAPS: tuple[tuple[str, Callable[[], None]], ...] = (
     ("The server offers tools, and no resources or prompts.", tools_and_nothing_else),
     ("A tool call cannot report progress.", no_progress_is_reported),
     ("The HTTP transport has no authorisation.", http_has_no_authorisation),
-    ("Fifty-eight things the libraries do have no tool.", fifty_eight_capabilities_have_no_tool),
+    ("Fifty-nine things the libraries do have no tool.", fifty_nine_capabilities_have_no_tool),
 )
 
 
