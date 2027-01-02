@@ -110,8 +110,9 @@ LIBRARIES: tuple[Library, ...] = (
             ),
             Capability(
                 "Monte Carlo under both models, including Andersen's "
-                "quadratic-exponential scheme for the variance process",
-                ("monte_carlo", "heston_mc", "optimise"),
+                "quadratic-exponential scheme for the variance process and Greeks "
+                "estimated on the simulated paths",
+                ("monte_carlo", "heston_mc", "mc_greeks", "optimise"),
             ),
             Capability(
                 "SABR smiles in both volatility conventions, with a Bachelier "
@@ -507,6 +508,13 @@ UNEXPOSED: tuple[Unexposed, ...] = (
         "its correlation from two prices, neither of which identifies either on "
         "its own",
         ("quanto",),
+    ),
+    Unexposed(
+        "moneyness",
+        "delta, gamma and vega estimated on the paths of a European or Asian "
+        "simulation, each with its own standard error rather than differenced "
+        "out of two noisy prices",
+        ("mc_greeks",),
     ),
     Unexposed(
         "shortfall",

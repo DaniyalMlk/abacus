@@ -461,6 +461,7 @@ def test_the_readme_counts_the_unexposed_capabilities_correctly() -> None:
         30: "thirty",
         40: "forty",
         50: "fifty",
+        60: "sixty",
     }
     units = [
         "",
