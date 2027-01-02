@@ -313,6 +313,13 @@ The fitted degrees of freedom and the likelihood ratio against the Gaussian
 special case come back with the figure, and the note reads as weak evidence when
 the ratio is weak, because a number quoted without that reads as strong.
 
+The tool fits the Gaussian and Student-t copulas, whose two tails are one
+number. The library underneath also fits Clayton and Gumbel, which put the
+dependence in the lower or the upper tail only, and ranks all four by copula
+likelihood. Neither has a route through `copulaFamily`: the tool listing is
+close to its budget, and a family the tool cannot name is refused as invalid
+input rather than quietly fitted as something else.
+
 Two things about it are worth knowing before reading the output, and both are
 counterintuitive enough that the tool says them.
 
@@ -837,8 +844,11 @@ is documented beside the behaviour it protects and is not repeated here.
 - **Fifty-nine things the libraries do have no tool.** They are listed on the
   documentation site's libraries page; each is built, tested and reachable by
   importing its library, and nothing in the server calls into the modules that
-  hold them. The tool listing is close to the budget `tests/test_skill.py`
-  enforces, so exposing more is a decision about that budget.
+  hold them. A few more sit inside modules the server does call, and are
+  described beside the tool they would extend: shortfall's one-tail copula
+  families are the case under the copula method above. The tool listing is close
+  to the budget `tests/test_skill.py` enforces, so exposing more is a decision
+  about that budget.
 
 ## Development
 

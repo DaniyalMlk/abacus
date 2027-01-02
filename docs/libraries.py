@@ -187,7 +187,8 @@ LIBRARIES: tuple[Library, ...] = (
                 ("volatility", "horizon", "backtest"),
             ),
             Capability(
-                "generalised Pareto tails and Gaussian or Student-t copulas",
+                "generalised Pareto tails and copulas that carry the dependence in "
+                "both tails or in one and are chosen between by likelihood",
                 ("extreme", "copula", "ranks"),
             ),
             Capability(
